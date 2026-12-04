@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starfall Cartographer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-label="Starfall Cartographer space exploration game">
+    <header id="topbar">
+      <div>
+        <h1>Starfall Cartographer</h1>
+        <p id="subtitle">Chart eight systems before fuel or hull runs out.</p>
+      </div>
+      <section id="hud" aria-label="Ship resources">
+        <div class="stat"><span>Fuel</span><strong id="fuelValue">90</strong></div>
+        <div class="stat"><span>Hull</span><strong id="hullValue">100</strong></div>
+        <div class="stat"><span>Data</span><strong id="dataValue">0</strong></div>
+        <div class="stat"><span>Charted</span><strong id="chartedValue">1 / 8</strong></div>
+      </section>
+    </header>
+
+    <section id="layout">
+      <section id="mapPanel" aria-label="Star map">
+        <canvas id="starMap" width="780" height="540"></canvas>
+        <div id="sceneBanner" hidden></div>
+        <p id="mapHint">Click a star to jump. Gold rings are fuel depots. Brighter routes cost less fuel.</p>
+      </section>
+
+      <aside id="sidePanel">
+        <section id="systemCard" aria-label="Current system">
+          <h2 id="systemName">Aurora Reach</h2>
+          <p id="systemDetail">Home beacon. Scan nearby systems, land for data, and keep a route back to a depot.</p>
+          <div id="targetLine">Target: <strong id="targetName">none</strong> <span id="targetCost"></span></div>
+          <div id="actions">
+            <button id="scanButton" type="button">Scan [S]</button>
+            <button id="landButton" type="button">Land [L]</button>
+            <button id="refuelButton" type="button">Refuel [R]</button>
+            <button id="restartButton" type="button">Restart</button>
+          </div>
+        </section>
+
+        <section id="logPanel" aria-label="Expedition log">
+          <h2>Expedition Log</h2>
+          <ol id="expeditionLog"></ol>
+        </section>
+
+        <section id="howtoPanel" aria-label="How to play">
+          <h2>How to Play</h2>
+          <p>Jump by clicking a star. Longer jumps burn more fuel.</p>
+          <p>Scan to chart a system and reveal its planet. Land to collect data, but hazards can damage the hull.</p>
+          <p>Refuel at gold-ring depots. Win by charting 8 systems.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
